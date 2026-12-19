@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea to Market Planner</title>
+<meta name="description" content="Plan a new product from idea to market: idea board, scorecard, stage tracker, pricing, break-even chart and distribution. Saved in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap bar">
+<div><p class="kicker">Idea to Market Planner</p><p class="pn">Planning: <span id="pname"></span></p></div>
+<div class="row"><button id="export">Export JSON</button><button id="import" class="ghost">Import JSON</button><input id="ifile" type="file" accept="application/json,.json" hidden><button id="reset" class="ghost">Reset</button></div>
+</div>
+<nav class="wrap" aria-label="Sections"><a href="#ideas">Ideas</a><a href="#score">Scorecard</a><a href="#stages">Stages</a><a href="#pricing">Pricing</a><a href="#factors">Factors</a><a href="#be">Break-even</a><a href="#dist">Distribution</a><a href="#summary">Summary</a></nav>
+</header>
+<main class="wrap">
+<section id="ideas"><h2>1. Idea board</h2><p class="hint">Add every product idea you have. Edit or delete them any time.</p>
+<form id="iform"><div class="g"><label class="fld">Idea title<input id="itext" maxlength="60" required></label><label class="fld">Short note<input id="idesc" maxlength="140"></label></div>
+<div class="row"><button id="isave">Add idea</button><button type="button" id="icancel" class="ghost" hidden>Cancel</button></div></form>
+<ul id="ilist" class="cards"></ul></section>
+<section id="score"><h2>2. Weighted scorecard</h2><p class="hint">Score each idea from 1 (poor) to 5 (great). Weights from 1 to 10 show what matters most. The best idea ranks first.</p>
+<div class="scroll"><table id="stable"></table></div></section>
+<section id="stages"><h2>3. Stage tracker</h2><p class="hint">Tap the stage you are in now. Earlier stages count as done.</p><ol id="slist" class="stages"></ol></section>
+<section id="pricing"><h2>4. Pricing calculator</h2><p class="hint">Compare your price with a competitor's.</p>
+<div class="g"><label class="fld">Unit cost (PKR)<input id="cost" type="number" min="0" inputmode="decimal"></label><label class="fld">Our price (PKR)<input id="price" type="number" min="0" inputmode="decimal"></label><label class="fld">Competitor price (PKR)<input id="comp" type="number" min="0" inputmode="decimal"></label></div>
+<div id="pout" aria-live="polite"></div></section>
+<section id="factors"><h2>5. Pricing factors</h2><p class="hint">Tick each factor you have thought about before setting the price.</p><div id="facts" class="g"></div><p id="fcount" class="hint"></p></section>
+<section id="be"><h2>6. Break-even chart</h2><p class="hint">Uses the unit cost and price from the pricing calculator.</p>
+<label class="fld" style="max-width:260px">Fixed costs (PKR)<input id="fixed" type="number" min="0" inputmode="decimal"></label>
+<div id="chart"></div><p id="bemsg"></p></section>
+<section id="dist"><h2>7. Distribution</h2><p class="hint">Choose how the product reaches buyers.</p><div id="dbtns" class="g"></div><p id="dtext"></p></section>
+<section id="summary"><div class="sumhead"><h2>8. One-page summary</h2><button id="print">Print summary</button></div><p class="hint" id="sdate"></p><div class="meter big" aria-hidden="true"><i id="rbar"></i></div><dl id="sumlist"></dl><p class="hint" style="margin-top:12px">Launch readiness is a simple estimate: the average of stage progress, pricing factors checked, profit margin (40% counts as full) and the idea's score.</p></section>
+</main>
+<footer class="wrap">Sample numbers are placeholders: replace them with your own research. Everything is saved only in this browser.</footer>
+<script src="script.js"></script>
+</body>
+</html>
