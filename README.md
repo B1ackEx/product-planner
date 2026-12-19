@@ -2,8 +2,8 @@
 
 A web app that plans a new product from idea to market. The sample plan is for **RouterLife**, an original product idea: a small battery box that keeps a home Wi-Fi router running during load-shedding in Pakistan. You can replace every sample value with your own.
 
-- **Live site:** https://YOUR-USERNAME.github.io/product-planner/
-- **Repository:** https://github.com/YOUR-USERNAME/product-planner
+- **Live site:** https://b1ackex.github.io/product-planner/
+- **Repository:** https://github.com/b1ackex/product-planner
 
 ## Features
 
